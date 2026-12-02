@@ -152,6 +152,7 @@ class GrampsApiBase:
         self.debug = debug
         self.max_retries = max_retries
         self.tls_profile = tls_profile or resolve_tls_profile("gramps")
+        # Configure session with TLS profile (includes timeout=30 default)
         self._session = self.tls_profile.configure_requests_session(requests.Session())
         self._session.headers["User-Agent"] = f"gramps-mcp/{version('gramps-mcp')}"
         self._token_lock = threading.Lock()
