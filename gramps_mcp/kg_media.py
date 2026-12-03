@@ -22,7 +22,6 @@ from typing import Any
 
 from scion_sdk.ingest import (
     ChangeSet,
-    IngestBinding,
     IngestError,
     IngestUnavailableError,
     KnowledgeIngest,
@@ -30,9 +29,11 @@ from scion_sdk.ingest import (
     current_ingest,
 )
 
+from gramps_mcp.kg_ingest import CONTRACT
+
 logger = logging.getLogger("gramps_mcp.kg_media")
 
-_BINDING = IngestBinding(connector="gramps-mcp", stream="gramps-media")
+_BINDING = CONTRACT.bind("gramps-mcp", "gramps-media")
 
 # Gramps media-object keys worth carrying onto the :MediaAsset node.
 _MEDIA_FIELDS = ("handle", "gramps_id", "path", "mime", "desc", "checksum", "date")

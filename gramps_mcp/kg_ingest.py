@@ -17,13 +17,15 @@ matches a class the package's ``gramps.ttl`` federates.
 
 from __future__ import annotations
 
+import hashlib
 import logging
+from pathlib import Path
 from typing import Any
 
 from scion_sdk.ingest import (
     ChangeSet,
+    ContractSource,
     Entity,
-    IngestBinding,
     IngestError,
     IngestUnavailableError,
     KnowledgeIngest,
@@ -33,8 +35,16 @@ from scion_sdk.ingest import (
 
 logger = logging.getLogger("gramps_mcp.kg")
 
-_ENTITY_BINDING = IngestBinding(connector="gramps-mcp", stream="gramps")
-_DOCUMENT_BINDING = IngestBinding(connector="gramps-mcp", stream="gramps-documents")
+#: The local declaration the engine must have accepted: the connector's mappings.
+_DECLARATION = Path(__file__).parent / "ontology" / "mappings" / "source.yaml"
+
+#: The contract every binding of this connector runs under; its digest is the
+#: SHA-256 of the shipped mapping declaration, so a changed declaration is
+#: refused (``contract_not_accepted``) until the engine accepts the new one.
+CONTRACT = ContractSource(digest=hashlib.sha256(_DECLARATION.read_bytes()).hexdigest())
+
+_ENTITY_BINDING = CONTRACT.bind("gramps-mcp", "gramps")
+_DOCUMENT_BINDING = CONTRACT.bind("gramps-mcp", "gramps-documents")
 
 _GENDER = {0: "female", 1: "male", 2: "unknown"}
 
