@@ -1,5 +1,7 @@
 # CONN-GRAMPS-MCP-CONNECTOR-CONTENT — The connector serves its packaged content
 
+Part: conn.home.gramps-mcp — gramps-mcp
+
 Owner: gramps-mcp. Cross-repo IDs: `SCION-CONNECTOR-CONTROL-R071`, `SCION-CONNECTOR-CONTROL-R073`.
 
 ## Purpose and user stories
