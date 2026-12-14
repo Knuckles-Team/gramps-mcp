@@ -112,3 +112,12 @@
     :MediaAsset blobs — federated into the scion-sdk knowledge-graph hub.""" .
 
 <https://knuckles-team.github.io/ontology/connector/gramps#Source> rdfs:subClassOf <https://knuckles-team.github.io/ontology/core#Document> .
+
+:citesCapture a owl:ObjectProperty ;
+    rdfs:label "cites capture" ;
+    rdfs:comment """Links a :MediaAsset to the shared web-capture key node named by the
+http(s) address its media path records (link contract source-citation-link, role
+reference). The key is the digest of the canonical address; a local file path
+records no address and links nothing.""" ;
+    rdfs:subPropertyOf core:citesCapture ;
+    rdfs:domain :MediaAsset .

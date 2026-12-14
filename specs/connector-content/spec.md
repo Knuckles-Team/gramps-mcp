@@ -38,6 +38,31 @@ The `gramps-mcp` server serves its packaged skills, prompts and ontology to any 
 
 - **SC-001**: `resources/list` includes `skill://` and `ontology://`; `prompts/list` includes each packaged prompt. Rows: `CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R001`.
 
+## Cross-connector use cases
+
+The Gramps media records join with the classes other fleet connectors serve through the shared web-capture key node of the source-citation-link contract. Each competency question joins this connector's classes with the classes served by at least two other fleet connectors.
+
+### CQ-1 Which genealogy media objects cite a page that archivebox-api has snapshotted and that a rendered-page connector has captured?
+
+- Join keys: the web-capture key `url:{digest}` minted by the contract's normalizer from each connector's own address field
+- OWL: MediaAsset citesCapture core:citesCapture, a sub-property over the shared key node; the snapshot and rendered-page classes carry the key as anchor
+- SHACL: every MediaAsset edge targets exactly one key node whose key is a url digest
+- UQL: SELECT ?m ?c WHERE { ?m a core:MediaFile ; core:citesCapture ?c . ?c core:hasLinkKey ?k }
+
+### CQ-2 Which web captures are cited by more than one genealogy media object and by a search result served by another connector?
+
+- Join keys: the web-capture key shared by MediaAsset, SearchResult and the capture records
+- OWL: MediaAsset citesCapture and SearchResult citesCapture reach the same key node
+- SHACL: a MediaAsset holds at most one citesCapture edge per distinct address it records
+- UQL: SELECT ?c (COUNT(?m) AS ?n) WHERE { ?m core:citesCapture ?c } GROUP BY ?c
+
+### CQ-3 Which media types of genealogy media objects cite captures that archivebox-api holds and a document connector also references?
+
+- Join keys: the web-capture key, joined to the media mime type
+- OWL: MediaAsset mime over the citesCapture key; the capture and document classes reach the same key node
+- SHACL: mime is one string drawn from the Gramps media record; the key node carries the contract and the key only
+- UQL: SELECT ?t ?c WHERE { ?m core:citesCapture ?c ; ?mime ?t }
+
 ## Assumptions
 
 - The external system is reachable with operator-supplied credentials.

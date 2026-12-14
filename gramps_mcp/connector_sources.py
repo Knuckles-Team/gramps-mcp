@@ -60,6 +60,38 @@ SOURCES: tuple[Any, ...] = (
         title_field="gramps_id",
     ),
     source_meta(
+        tool="gramps_get_media_objects",
+        source_id="gramps-media",
+        record_type="MediaAsset",
+        id_field="handle",
+        cursor_field="change",
+        page_param="page",
+        page_size_param="pagesize",
+        pagination="page",
+        preset={
+            "arguments": {
+                "pagesize": 100,
+            },
+            "doc_type": "media",
+            "page_kind": "number",
+            "page_size": 100,
+            "params_style": "args",
+            "start_page": 1,
+        },
+        records_path="data",
+        server="gramps-mcp",
+        text_field="desc",
+        title_field="gramps_id",
+        edges=[
+            {
+                "relationship": "citesCapture",
+                "target_field": "path",
+                "contract": "source-citation-link",
+                "role": "reference",
+            },
+        ],
+    ),
+    source_meta(
         tool="gramps_get_people",
         source_id="gramps-people",
         record_type="person",
@@ -82,6 +114,14 @@ SOURCES: tuple[Any, ...] = (
         server="gramps-mcp",
         text_field="gramps_id",
         title_field="gramps_id",
+        edges=[
+            {
+                "relationship": "hasLinkKey",
+                "target_field": "urls[type=E-mail].path",
+                "contract": "identity-alias-links",
+                "role": "peer",
+            },
+        ],
     ),
 )
 
