@@ -1,0 +1,37 @@
+{
+  "topic": "gramps-mcp — the connector serves its packaged content",
+  "voice": "af_heart",
+  "speed": 165,
+  "sentences": [
+    {
+      "beat": "hook",
+      "source": "README.md",
+      "text": "The verbose surface is generated from the vendored OpenAPI operation manifest."
+    },
+    {
+      "beat": "framing",
+      "source": "README.md",
+      "text": "gramps-mcp serves its domain over MCP as an agent-connector-sdk connector."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "The provider exposes no direct graph-write tool."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "Each condensed tool accepts an action plus a JSON string in params_json."
+    },
+    {
+      "beat": "honesty",
+      "source": "README.md",
+      "text": "Never replace references with a credential or endpoint in a committed file."
+    },
+    {
+      "beat": "start",
+      "source": "README.md",
+      "text": "The endpoint must not contain credentials, a query, or a fragment."
+    }
+  ]
+}
