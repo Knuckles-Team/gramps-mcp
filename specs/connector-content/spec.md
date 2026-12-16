@@ -73,3 +73,5 @@ The Gramps media records join with the classes other fleet connectors serve thro
 | Label | Rows | Design section | Test ID | Evidence |
 |---|---|---|---|---|
 | FR-001 | `CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R001` | [plan.md](plan.md) | T-001 | [test-spec.md](test-spec.md) |
+
+Cross-repo ID: PIPE-PAGES-R071 (pipelines' video hosting rule — the release-asset publication of CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R008; it resolves against pipelines' main when its hosting PR merges).
