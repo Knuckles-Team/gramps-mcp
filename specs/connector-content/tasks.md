@@ -15,3 +15,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T009 [US1] CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R009 Genealogist agent.
 - [ ] T010 [US1] CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R010 Media archivist agent: keep photos and documents attached to the right people and events.
 - [ ] T011 [US1] CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R011 Tree administrator agent.
+- [ ] T012 [US1] CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R012 The connector declares what it provides to the core.
