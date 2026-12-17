@@ -33,10 +33,20 @@ The `gramps-mcp` server serves its packaged skills, prompts and ontology to any 
 ## Requirements
 
 - **FR-001**: Default content. Rows: `CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R001`.
+- **FR-002**: Gramps Genealogy Specialist agent. Rows: `CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R007`.
+- **FR-003**: Account manager agent: manage who can sign in to the tree and what they can see. Rows: `CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R008`.
+- **FR-004**: Genealogist agent. Rows: `CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R009`.
+- **FR-005**: Media archivist agent: keep photos and documents attached to the right people and events. Rows: `CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R010`.
+- **FR-006**: Tree administrator agent. Rows: `CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R011`.
 
 ## Success Criteria
 
 - **SC-001**: `resources/list` includes `skill://` and `ontology://`; `prompts/list` includes each packaged prompt. Rows: `CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R001`.
+- **SC-002**: The prompt `genealogy_specialist` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R007`.
+- **SC-003**: The prompt `gramps-account-manager` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R008`.
+- **SC-004**: The prompt `gramps-genealogist` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R009`.
+- **SC-005**: The prompt `gramps-media-archivist` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R010`.
+- **SC-006**: The prompt `gramps-tree-administrator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R011`.
 
 ## Cross-connector use cases
 
@@ -73,3 +83,8 @@ The Gramps media records join with the classes other fleet connectors serve thro
 | Label | Rows | Design section | Test ID | Evidence |
 |---|---|---|---|---|
 | FR-001 | `CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R001` | [plan.md](plan.md) | T-001 | [test-spec.md](test-spec.md) |
+| FR-002 | `CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R007` | [plan.md](plan.md) | T-002 | [test-spec.md](test-spec.md) |
+| FR-003 | `CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R008` | [plan.md](plan.md) | T-003 | [test-spec.md](test-spec.md) |
+| FR-004 | `CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R009` | [plan.md](plan.md) | T-004 | [test-spec.md](test-spec.md) |
+| FR-005 | `CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R010` | [plan.md](plan.md) | T-005 | [test-spec.md](test-spec.md) |
+| FR-006 | `CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R011` | [plan.md](plan.md) | T-006 | [test-spec.md](test-spec.md) |

@@ -54,6 +54,11 @@ The repository pre-commit hooks apply: `ruff-format`, `connector-standard`, `sec
 ## Production caller chain
 
 1. `CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R001`: the `gramps-mcp = scion_sdk.cli:serve` console script in `pyproject.toml` -> entry point `gramps_mcp:connector` (`gramps_mcp/__init__.py` line 16) -> SDK-built server serving the packaged `gramps_mcp/skills`, `prompts` and `ontology` content.
+2. `CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R007`: MCP `prompts/list` -> `gramps_mcp/prompts/genealogy_specialist.json` served by the SDK from the package.
+3. `CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R008`: MCP `prompts/list` -> `gramps_mcp/prompts/gramps-account-manager.json` served by the SDK from the package.
+4. `CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R009`: MCP `prompts/list` -> `gramps_mcp/prompts/gramps-genealogist.json` served by the SDK from the package.
+5. `CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R010`: MCP `prompts/list` -> `gramps_mcp/prompts/gramps-media-archivist.json` served by the SDK from the package.
+6. `CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R011`: MCP `prompts/list` -> `gramps_mcp/prompts/gramps-tree-administrator.json` served by the SDK from the package.
 
 ## Cross-repo seams
 
