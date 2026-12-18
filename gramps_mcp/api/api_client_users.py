@@ -284,6 +284,10 @@ class GrampsUsers(GrampsApiBase):
             return UserFound(found=False)
         return UserFound(found=True, user=_user_account(matches[0]))
 
+    # Row: CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R022
+    # This declaration is the owner-approval gate until scion-sdk 0.18.1
+    # replaces it with approval_required; the served confirm argument is
+    # only a second layer and never carries the approval itself.
     @destructive_operation
     def ensure_user(
         self,
@@ -304,6 +308,9 @@ class GrampsUsers(GrampsApiBase):
         role is one of ``guest``, ``member``, ``contributor`` or ``editor``
         and defaults to ``member``; the tool never grants owner or
         administrator. A tree that does not exist is refused, never created.
+        The destructive declaration is the owner-approval gate; the served
+        ``confirm`` argument is only a second layer and never carries the
+        approval itself.
         """
         if role not in _ENSURE_ROLES:
             raise RefusalError(
@@ -371,6 +378,10 @@ class GrampsUsers(GrampsApiBase):
             ),
         )
 
+    # Row: CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R023
+    # This declaration is the owner-approval gate until scion-sdk 0.18.1
+    # replaces it with approval_required; the served confirm argument is
+    # only a second layer and never carries the approval itself.
     @destructive_operation
     def set_user_role(self, *, user_name: str, role: str) -> UserRoleSet:
         """Set a user's role, or disable the user, without deleting the user.
@@ -381,6 +392,9 @@ class GrampsUsers(GrampsApiBase):
         sign-in. A user already at the role reports ``unchanged``. Granting
         owner or administrator is refused; deleting a user stays the
         separate destructive tool ``gramps_delete_user`` with its approval.
+        The destructive declaration is the owner-approval gate; the served
+        ``confirm`` argument is only a second layer and never carries the
+        approval itself.
         """
         if role not in _SET_ROLES:
             raise RefusalError(

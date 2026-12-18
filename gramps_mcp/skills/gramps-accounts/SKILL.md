@@ -25,7 +25,7 @@ Use the typed tools of the `gramps-mcp` connector: one tool per upstream API ope
    Verify the provider configuration is returned.
 4. For a change, state it to the operator and get approval, and call `gramps_put_user` (`body`, `user_name`) or `gramps_post_user` (`body`, `user_name`).
    Verify by re-reading with `gramps_get_user`.
-   For the account lifecycle prefer the composites: `gramps_find_user` for the exact lookup, `gramps_ensure_user` to create at a bounded role, and `gramps_set_user_role` to change the role or disable without deleting; each asks for confirmation before it writes.
+   For the account lifecycle prefer the composites: `gramps_find_user` for the exact lookup, `gramps_ensure_user` to create at a bounded role, and `gramps_set_user_role` to change the role or disable without deleting. Their destructive effect declaration is the owner-approval gate; `confirm=true` is only the second layer and never carries the approval itself.
 5. For removal, call `gramps_delete_user` (`confirm`, `user_name`) only with approval and `confirm=true`.
    Verify `gramps_get_users` no longer lists it.
 
