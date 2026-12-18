@@ -33,6 +33,7 @@ The `gramps-mcp` server serves its packaged skills, prompts and ontology to any 
 ## Requirements
 
 - **FR-001**: Default content. Rows: `CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R001`.
+- **FR-002**: The connector serves a person's account lifecycle: exact find, a bounded-role ensure with no exposed password, and a role switch that disables without deleting. Rows: `CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R021`, `CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R022`, `CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R023`.
 
 ## Success Criteria
 
@@ -73,3 +74,4 @@ The Gramps media records join with the classes other fleet connectors serve thro
 | Label | Rows | Design section | Test ID | Evidence |
 |---|---|---|---|---|
 | FR-001 | `CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R001` | [plan.md](plan.md) | T-001 | [test-spec.md](test-spec.md) |
+| FR-002 | `CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R021`, `CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R022`, `CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R023` | [plan.md](plan.md) | `tests/test_person_lifecycle.py::test_find_user_matches_exactly_and_refuses_ambiguity` | [test-spec.md](test-spec.md) |
