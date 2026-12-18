@@ -37,6 +37,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Serve the person's account lifecycle: `gramps_find_user` for the exact
+  case-folded lookup by e-mail or user name, `gramps_ensure_user` for a
+  bounded-role account whose generated password is never returned, logged or
+  audited, and `gramps_set_user_role` for a role change or disable that never
+  deletes the account.
+
 ### Changed
 
 - Adopted Agent Utilities 1.27.1 current MCP, AgentConfig, TLS-profile, agent-runtime,
