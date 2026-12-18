@@ -8,6 +8,7 @@ reaches a live service and no fixture carries a real credential.
 
 import json
 import logging
+import secrets
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -64,10 +65,16 @@ def server() -> _Server:
 
 
 @pytest.fixture
-def client(server: _Server):
+def api_token() -> str:
+    """The service token of one test, generated at run time."""
+    return secrets.token_hex(16)
+
+
+@pytest.fixture
+def client(server: _Server, api_token: str):
     api = Api(
         url="https://service.example.invalid",
-        token="test-token",
+        token=api_token,
         tls_profile=_profile(),
     )
     with patch.object(api._session, "request", side_effect=server.handle):
@@ -86,6 +93,9 @@ class ServedLifecycle:
 def test_find_user_matches_exactly_and_refuses_ambiguity(client, server):
     """An exact e-mail in another letter case returns the user, a fragment
     returns found false, and two users with one e-mail refuse the lookup."""
+    password = secrets.token_hex(16)
+    pwhash = secrets.token_hex(16)
+    reset_token = secrets.token_hex(16)
     users = [
         {
             "name": "person-one",
@@ -93,9 +103,9 @@ def test_find_user_matches_exactly_and_refuses_ambiguity(client, server):
             "full_name": "Person One",
             "role": 1,
             "tree": "tree-one",
-            "password": "fixture-password-value",
-            "pwhash": "fixture-hash-value",
-            "reset_token": "fixture-reset-token-value",
+            "password": password,
+            "pwhash": pwhash,
+            "reset_token": reset_token,
         },
         {
             "name": "person-two",
@@ -113,9 +123,9 @@ def test_find_user_matches_exactly_and_refuses_ambiguity(client, server):
     assert result.user.tree == "tree-one"
     assert result.user.is_disabled is False
     dumped = result.model_dump_json()
-    assert "fixture-password-value" not in dumped
-    assert "fixture-hash-value" not in dumped
-    assert "fixture-reset-token-value" not in dumped
+    assert password not in dumped
+    assert pwhash not in dumped
+    assert reset_token not in dumped
 
     server.queue(200, json.dumps(users).encode())
     fragment = client.find_user(email="person-one")
