@@ -25,6 +25,7 @@ Use the typed tools of the `gramps-mcp` connector: one tool per upstream API ope
    Verify the provider configuration is returned.
 4. For a change, state it to the operator and get approval, and call `gramps_put_user` (`body`, `user_name`) or `gramps_post_user` (`body`, `user_name`).
    Verify by re-reading with `gramps_get_user`.
+   For the account lifecycle prefer the composites: `gramps_find_user` for the exact lookup, `gramps_ensure_user` to create at a bounded role, and `gramps_set_user_role` to change the role or disable without deleting; each asks for confirmation before it writes.
 5. For removal, call `gramps_delete_user` (`confirm`, `user_name`) only with approval and `confirm=true`.
    Verify `gramps_get_users` no longer lists it.
 
@@ -60,18 +61,21 @@ Each workflow is a tool-use contract in the connector ontology. Run the steps in
 
 1. `gramps_get_user` (`user_name`) - Get user.
 2. `gramps_get_users` (no parameters) - Get users.
-3. `gramps_get_confirm_email` (no parameters) - Get confirm email.
-4. `gramps_get_reset_password` (no parameters) - Get reset password.
-5. `gramps_post_change_password` (`body`, `user_name`) - Post change password.
-6. `gramps_post_register` (`body`, `user_name`) - Post register.
-7. `gramps_post_reset_password` (`body`) - Post reset password.
-8. `gramps_post_trigger_reset_password` (`body`, `user_name`) - Post trigger reset password.
-9. `gramps_post_user` (`body`, `user_name`) - Post user.
-10. `gramps_post_user_create_owner` (`body`, `user_name`) - Post user create owner.
-11. `gramps_post_users` (`body`) - Post users.
-12. `gramps_post_verify` (`body`, `tree_id`) - Post verify.
-13. `gramps_put_user` (`body`, `user_name`) - Put user.
-14. `gramps_delete_user` (`confirm`, `user_name`) - Delete user. (destructive: ask the operator first)
+3. `gramps_find_user` (`email`, `user_name`) - Find exactly one user by e-mail or user name; returns at most one user with name, role, tree and disabled flag, and no password or reset token.
+4. `gramps_get_confirm_email` (no parameters) - Get confirm email.
+5. `gramps_get_reset_password` (no parameters) - Get reset password.
+6. `gramps_post_change_password` (`body`, `user_name`) - Post change password.
+7. `gramps_post_register` (`body`, `user_name`) - Post register.
+8. `gramps_post_reset_password` (`body`) - Post reset password.
+9. `gramps_post_trigger_reset_password` (`body`, `user_name`) - Post trigger reset password.
+10. `gramps_post_user` (`body`, `user_name`) - Post user.
+11. `gramps_post_user_create_owner` (`body`, `user_name`) - Post user create owner.
+12. `gramps_post_users` (`body`) - Post users.
+13. `gramps_post_verify` (`body`, `tree_id`) - Post verify.
+14. `gramps_put_user` (`body`, `user_name`) - Put user.
+15. `gramps_ensure_user` (`confirm`, `email`, `full_name`, `role`, `tree`, `user_name`) - Ensure the account exists at a bounded role (guest, member, contributor, editor); an existing user at the role reports unchanged; the generated password is never exposed. (destructive: ask the operator first)
+16. `gramps_set_user_role` (`confirm`, `role`, `user_name`) - Set the role or disable the account (`disabled` keeps the account and refuses every sign-in) without deleting it. (destructive: ask the operator first)
+17. `gramps_delete_user` (`confirm`, `user_name`) - Delete user. (destructive: ask the operator first)
 
 ### `gramps-manage-oidc`
 
