@@ -1,0 +1,4 @@
+CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R021: VERIFIED ['tests/test_person_lifecycle.py:92', 'tests/test_person_lifecycle_effects.py:44']
+CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R022: VERIFIED ['tests/test_person_lifecycle.py:158', 'tests/test_person_lifecycle.py:283', 'tests/test_person_lifecycle_effects.py:45']
+CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R023: VERIFIED ['tests/test_person_lifecycle.py:242', 'tests/test_person_lifecycle.py:284', 'tests/test_person_lifecycle_effects.py:46']
+ALL VERIFIED

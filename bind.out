@@ -1,0 +1,9 @@
+ok   CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R021 test_find_user_matches_exactly_and_refuses_ambiguity
+ok   CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R022 test_ensure_user_creates_once_and_never_exposes_a_password
+ok   CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R023 test_set_user_role_disables_idempotently_and_refuses_owner_and_administrator
+ok   CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R022 test_unapproved_write_tools_change_nothing
+ok   CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R023 test_unapproved_write_tools_change_nothing
+ok   CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R021 test_touched_lifecycle_tools_carry_their_declared_effect
+ok   CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R022 test_touched_lifecycle_tools_carry_their_declared_effect
+ok   CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R023 test_touched_lifecycle_tools_carry_their_declared_effect
+bindings: 8 checked, 0 failed
