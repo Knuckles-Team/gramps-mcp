@@ -101,6 +101,27 @@ CONTRACTS = (
                 ),
             ),
             ToolStep(
+                "gramps_find_user",
+                params=(
+                    "email",
+                    "user_name",
+                ),
+                result=(
+                    "found",
+                    "user",
+                ),
+                refusals=(
+                    Refusal(
+                        "INVALID_INPUT",
+                        "the lookup takes exactly one of email or user_name",
+                    ),
+                    Refusal(
+                        "USER_LOOKUP_AMBIGUOUS",
+                        "more than one user matches the lookup value",
+                    ),
+                ),
+            ),
+            ToolStep(
                 "gramps_get_confirm_email",
                 params=(),
                 result=("result",),
@@ -261,6 +282,61 @@ CONTRACTS = (
                     ),
                     Refusal(
                         "INVALID_ARGUMENT", "the upstream system rejects the input"
+                    ),
+                ),
+            ),
+            ToolStep(
+                "gramps_ensure_user",
+                params=(
+                    "confirm",
+                    "email",
+                    "full_name",
+                    "role",
+                    "tree",
+                    "user_name",
+                ),
+                result=(
+                    "status",
+                    "user",
+                ),
+                refusals=(
+                    Refusal("INVALID_INPUT", "a required argument is empty or missing"),
+                    Refusal(
+                        "ROLE_NOT_ALLOWED",
+                        "the role is not one the ensure tool may grant",
+                    ),
+                    Refusal(
+                        "TREE_NOT_FOUND",
+                        "the named tree does not exist and is never created",
+                    ),
+                    Refusal(
+                        "CONFIRMATION_REQUIRED",
+                        "the caller has not confirmed the destructive call",
+                    ),
+                ),
+            ),
+            ToolStep(
+                "gramps_set_user_role",
+                params=(
+                    "confirm",
+                    "role",
+                    "user_name",
+                ),
+                result=(
+                    "previous_role",
+                    "role",
+                    "status",
+                ),
+                refusals=(
+                    Refusal("INVALID_INPUT", "a required argument is empty or missing"),
+                    Refusal(
+                        "ROLE_NOT_ALLOWED",
+                        "the role is not one the role tool may set",
+                    ),
+                    Refusal("USER_NOT_FOUND", "the named user does not exist"),
+                    Refusal(
+                        "CONFIRMATION_REQUIRED",
+                        "the caller has not confirmed the destructive call",
                     ),
                 ),
             ),
@@ -2664,6 +2740,8 @@ LINKS = (
         "gramps-manage-user",
         tools=(
             "gramps_delete_user",
+            "gramps_ensure_user",
+            "gramps_find_user",
             "gramps_get_confirm_email",
             "gramps_get_reset_password",
             "gramps_get_user",
@@ -2677,6 +2755,7 @@ LINKS = (
             "gramps_post_users",
             "gramps_post_verify",
             "gramps_put_user",
+            "gramps_set_user_role",
         ),
         prompts=(
             "genealogy_specialist",
