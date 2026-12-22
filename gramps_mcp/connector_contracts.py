@@ -3440,3 +3440,13 @@ ROLES = (
         ),
     ),
 )
+
+#: The effect of each read whose name or HTTP verb suggests a change.
+EFFECTS = {
+    "gramps_get_default_type_map": "read",
+    "gramps_get_media_archive_filename": "read",
+    "gramps_get_reset_password": "read",
+    "gramps_get_set_name_group": "read",
+    "gramps_post_dna_match_parser": "read",
+    "gramps_post_translation": "read",
+}

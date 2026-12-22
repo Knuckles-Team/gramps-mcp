@@ -39,6 +39,10 @@ The `gramps-mcp` server serves its packaged skills, prompts and ontology to any 
 
 - **SC-001**: `resources/list` includes `skill://` and `ontology://`; `prompts/list` includes each packaged prompt. Rows: `CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R001`.
 
+## Overlap check
+
+Considered: the other connectors that hold people, media or documents of their own system. None of them serves the genealogy server, whose API, users and record identifiers are its own, so this connector does.
+
 ## Cross-connector use cases
 
 The Gramps media records join with the classes other fleet connectors serve through the shared web-capture key node of the source-citation-link contract. Each competency question joins this connector's classes with the classes served by at least two other fleet connectors.
