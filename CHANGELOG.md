@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+## [2.4.1] - 2026-12-22
+
+### Security
+- Every tool that changes something, signs somebody in or gives out a token or a setting is served as destructive, whatever HTTP method the server uses for it. Every other tool is served as a read.
+- Every merge tool needs the owner's approval.
+- `gramps_get_config` and `gramps_get_configs` never show the mail password. They say only whether it is set.
+
+### Added
+- `gramps_find_user`, `gramps_ensure_user` and `gramps_set_user_role`.
+
+### Changed
+- The wheel installs only the package `gramps_mcp`.
+- Require scion-sdk 0.17.1.
+
+This number is above 2.4.0. That version, published in November, held older code.
+
 ## [2.3.10] - 2026-12-03
 
 ### Changed
@@ -35,7 +53,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - Requires `agent-connector-sdk>=0.4.1`; data sources are declared in code (`connector_sources`).
 
-## [Unreleased]
+## [0.1.0] - 2026-06-22
 
 ### Added
 
@@ -67,8 +85,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and replace the retired curl-to-shell debug image with the single reviewed build.
 - Removed the direct fail-open genealogy/media graph writers; provider presets remain
   inactive inputs for centrally compiled and approved signed GraphOS synchronization.
-
-## [0.1.0] - 2026-06-22
 
 ### Added
 - Initial release.
