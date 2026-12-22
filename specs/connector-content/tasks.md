@@ -13,3 +13,5 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [x] T007 [US1] CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R021 Serve `gramps_find_user`: exact case-folded lookup by e-mail or user name.
 - [x] T008 [US1] CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R022 Serve `gramps_ensure_user`: bounded role, named tree, generated unexposed password, idempotent.
 - [x] T009 [US1] CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R023 Serve `gramps_set_user_role`: disable and bounded role change, idempotent.
+- [x] T010 [US1] CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R024 Declare the effect of every operation and bind the test.
+- [x] T011 [US1] CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R025 Replace the mail password in the settings and bind the test.

@@ -11,14 +11,7 @@ __all__ = ["Api", "GrampsApiBase"]
 from scion_sdk.connector import Connector
 
 from gramps_mcp.auth import get_client
-
-#: Operations the SDK refuses to serve unless they declare the owner-approval
-#: flag (SCION-SCM-R003.3): every non-read method whose name holds the
-#: ``merge`` token.
-OWNER_APPROVAL_OPERATIONS: tuple[str, ...] = (
-    "post_merge_family",
-    "post_merge_person",
-)
+from gramps_mcp.effects import MERGE_OPERATIONS
 
 connector = Connector(
     verbose_targets=(
@@ -27,7 +20,7 @@ connector = Connector(
             "get_client": get_client,
             "manifest": [
                 {"method": method, "owner_approval_required": True}
-                for method in OWNER_APPROVAL_OPERATIONS
+                for method in MERGE_OPERATIONS
             ],
         },
     ),
