@@ -15,3 +15,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [x] T009 [US1] CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R023 Serve `gramps_set_user_role`: disable and bounded role change, idempotent.
 - [x] T010 [US1] CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R024 Declare the effect of every operation and bind the test.
 - [x] T011 [US1] CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R025 Replace the mail password in the settings and bind the test.
+- [ ] T012 [US1] CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R026 Correct the verbs of the eight operations in the bundled description, regenerate and bind the test against the server's route table.
