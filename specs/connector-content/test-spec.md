@@ -18,7 +18,7 @@ Governing spec: [spec.md](spec.md).
 - `CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R024`: `tests/test_served_effects.py::test_every_operation_is_served_with_its_effect` — lists the served tools and asserts the hints of every operation against the lists and the verb.
 - `CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R025`: `tests/test_served_effects.py::test_the_mail_password_is_not_shown` — returns a random password from a mocked server and asserts that no answer holds it.
 - `CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R026`: `tests/test_vendor_routes.py::test_every_operation_sends_a_verb_that_the_server_takes` (planned): compares the verb and path of every operation with a recorded copy of the server's route table.
-
+- `CONN-GRAMPS-MCP-CONNECTOR-CONTENT-R002`: `tests/test_write_operations.py::test_object_crud_operations_are_served`, `::test_object_write_operations_carry_a_body` and `::test_write_operations_accept_a_body`. Each object type has create, update and delete operations, and the write operations carry a body parameter.
 
 ## Failure modes
 
